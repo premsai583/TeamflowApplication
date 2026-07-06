@@ -1,0 +1,1 @@
+package com.teamflow.repo; import com.teamflow.model.RCASection; import org.springframework.data.jpa.repository.JpaRepository; import java.util.*; public interface RCASectionRepository extends JpaRepository<RCASection,Long>{ List<RCASection> findByRcaId(Long rcaId); Optional<RCASection> findByRcaIdAndSectionType(Long rcaId,String sectionType); }

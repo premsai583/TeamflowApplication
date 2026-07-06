@@ -1,0 +1,1 @@
+package com.teamflow.repo; import com.teamflow.model.RCA; import org.springframework.data.jpa.repository.JpaRepository; import java.util.*; public interface RCARepository extends JpaRepository<RCA,Long>{ List<RCA> findByProjectId(Long projectId); }

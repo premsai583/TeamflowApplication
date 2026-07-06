@@ -1,0 +1,1 @@
+package com.teamflow.repo; import com.teamflow.model.ActivityLog; import org.springframework.data.jpa.repository.JpaRepository; import java.util.*; public interface ActivityLogRepository extends JpaRepository<ActivityLog,Long>{ List<ActivityLog> findByProjectIdOrderByCreatedAtDesc(Long projectId); }

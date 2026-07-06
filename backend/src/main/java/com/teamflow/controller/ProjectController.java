@@ -1,0 +1,7 @@
+package com.teamflow.controller;
+import com.teamflow.model.*;import com.teamflow.repo.*;import com.teamflow.service.AuthService;import org.springframework.web.bind.annotation.*;import java.util.*;
+@RestController @RequestMapping("/api/projects") public class ProjectController{private final ProjectRepository projects;private final ActivityLogRepository logs;private final AuthService auth; public ProjectController(ProjectRepository p,ActivityLogRepository l,AuthService a){projects=p;logs=l;auth=a;}
+@GetMapping public Map<String,Object> list(@RequestHeader(value="Authorization",required=false)String h){auth.current(h);return Map.of("projects",projects.findAll());}
+@PostMapping public Map<String,Object> create(@RequestHeader(value="Authorization",required=false)String h,@RequestBody Project p){User u=auth.current(h);projects.save(p);ActivityLog log=new ActivityLog();log.projectId=p.id;log.userId=u.id;log.action="PROJECT_CREATED";log.details=p.name;logs.save(log);return Map.of("project",p);}
+@GetMapping("/{id}") public Map<String,Object> get(@PathVariable Long id,@RequestHeader(value="Authorization",required=false)String h){auth.current(h);return Map.of("project",projects.findById(id).orElseThrow());}
+@GetMapping("/{id}/activity") public Map<String,Object> activity(@PathVariable Long id,@RequestHeader(value="Authorization",required=false)String h){auth.current(h);return Map.of("activity",logs.findByProjectIdOrderByCreatedAtDesc(id));}}

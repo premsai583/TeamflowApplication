@@ -1,0 +1,3 @@
+package com.teamflow.service;
+import com.teamflow.model.User;import com.teamflow.repo.UserRepository;import org.springframework.stereotype.Service;import java.util.*;
+@Service public class AuthService{private final UserRepository users; private final Map<String,Long> sessions=new HashMap<>(); public AuthService(UserRepository users){this.users=users;} public String token(User u){String t=UUID.randomUUID().toString();sessions.put(t,u.id);return t;} public User current(String auth){ if(auth==null||!auth.startsWith("Bearer ")) throw new RuntimeException("Login required"); Long id=sessions.get(auth.substring(7)); if(id==null) throw new RuntimeException("Invalid token"); return users.findById(id).orElseThrow(); }}

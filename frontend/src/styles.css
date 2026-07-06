@@ -1,0 +1,768 @@
+:root {
+  --primary: #4f46e5;
+  --primary-light: #6366f1;
+  --bg: #f8f7ff;
+  --card: rgba(255, 255, 255, 0.9);
+  --surface-2: #eef2ff;
+  --text: #111827;
+  --text-muted: #6b7280;
+  --border: #e5e7eb;
+  --danger: #ef4444;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --radius: 14px;
+  --shadow: 0 8px 24px rgba(79, 70, 229, 0.12);
+}
+
+[data-theme="dark"] {
+  --bg: #0f172a;
+  --card: rgba(30, 41, 59, 0.92);
+  --surface-2: #1e293b;
+  --text: #f8fafc;
+  --text-muted: #cbd5e1;
+  --border: #334155;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, Segoe UI, Arial, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 10% 90%, #dbeafe 0, transparent 30%),
+    radial-gradient(circle at 90% 10%, #ede9fe 0, transparent 28%),
+    linear-gradient(135deg, #f8fafc, #eef2ff);
+  min-height: 100vh;
+}
+
+button {
+  border: none;
+  border-radius: 10px;
+  padding: 10px 16px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(79, 70, 229, 0.25);
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+button.secondary,
+button.inactive {
+  background: var(--surface-2);
+  color: var(--text);
+  box-shadow: none;
+}
+
+button.danger {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+}
+
+input,
+select,
+textarea {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: var(--card);
+  color: var(--text);
+  outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 260px;
+  padding: 24px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(16px);
+  border-right: 1px solid var(--border);
+}
+
+.sidebar h3 {
+  font-size: 24px;
+  margin-top: 0;
+  color: var(--primary);
+}
+
+.main {
+  flex: 1;
+  padding: 26px;
+  overflow-x: auto;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.view-tabs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(14px);
+}
+
+.kanban-board {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  padding-bottom: 20px;
+}
+
+.kanban-column {
+  min-width: 260px;
+  background: rgba(238, 242, 255, 0.75);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 14px;
+}
+
+.kanban-column h3 {
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.task-card {
+  background: white;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.06);
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.task-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(79, 70, 229, 0.18);
+}
+
+.priority-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.priority-low {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.priority-medium {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.priority-high {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.priority-urgent {
+  background: #ede9fe;
+  color: #5b21b6;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+
+.modal {
+  width: 720px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--card);
+  border-radius: 22px;
+  padding: 28px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.25);
+}
+
+.warning-banner {
+  border: 1px solid var(--warning);
+  background: #fff7ed;
+  color: #9a3412;
+  padding: 10px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.notif-panel {
+  position: absolute;
+  right: 0;
+  top: 46px;
+  width: 320px;
+  z-index: 100;
+}
+
+.badge-dot {
+  background: var(--danger);
+  color: white;
+  border-radius: 999px;
+  padding: 2px 7px;
+  font-size: 11px;
+  margin-left: 5px;
+}
+
+/* ===============================
+   MODERN TEAMFLOW UI
+==================================*/
+
+body{
+    background: linear-gradient(135deg,#eef4ff,#dbeafe,#ede9fe);
+    background-attachment: fixed;
+}
+
+/* Sidebar */
+
+.sidebar{
+    background: rgba(255,255,255,.75);
+    backdrop-filter: blur(16px);
+    border-right:1px solid rgba(255,255,255,.4);
+    box-shadow:5px 0 30px rgba(0,0,0,.08);
+}
+
+/* Main Area */
+
+.main{
+    padding:25px;
+}
+
+/* Top Navigation */
+
+.topbar{
+    background:white;
+    padding:15px 25px;
+    border-radius:20px;
+    box-shadow:0 8px 30px rgba(0,0,0,.08);
+    margin-bottom:25px;
+}
+
+/* Buttons */
+
+button{
+    transition:.3s;
+    border-radius:12px;
+}
+
+button:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 25px rgba(79,70,229,.35);
+}
+
+/* Task Cards */
+
+.task-card{
+    background:white;
+    border-radius:18px;
+    padding:15px;
+    margin-bottom:15px;
+    box-shadow:0 12px 30px rgba(0,0,0,.08);
+    transition:.3s;
+    border:1px solid #ececec;
+}
+
+.task-card:hover{
+    transform:translateY(-6px) scale(1.02);
+    box-shadow:0 18px 40px rgba(79,70,229,.18);
+}
+
+/* Kanban Columns */
+
+.kanban-column{
+    background:rgba(255,255,255,.55);
+    backdrop-filter:blur(12px);
+    border-radius:20px;
+    padding:15px;
+    box-shadow:0 12px 30px rgba(0,0,0,.08);
+}
+
+/* Project List */
+
+.sidebar div{
+    transition:.3s;
+}
+
+.sidebar div:hover{
+    background:#eef2ff;
+    border-radius:12px;
+}
+
+/* Inputs */
+
+input,
+textarea,
+select{
+
+    background:white;
+    border:none;
+    border-radius:12px;
+    padding:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,.06);
+}
+
+input:focus,
+textarea:focus,
+select:focus{
+
+    outline:none;
+    box-shadow:0 0 0 4px rgba(99,102,241,.18);
+
+}
+
+/* Modal */
+
+.modal{
+
+    background:white;
+    border-radius:22px;
+    box-shadow:0 25px 70px rgba(0,0,0,.25);
+
+}
+
+.modal-backdrop{
+
+    background:rgba(0,0,0,.45);
+
+}
+
+/* Priority */
+
+.priority-low{
+
+background:#dcfce7;
+color:#15803d;
+
+}
+
+.priority-medium{
+
+background:#fef3c7;
+color:#a16207;
+
+}
+
+.priority-high{
+
+background:#fee2e2;
+color:#dc2626;
+
+}
+
+.priority-urgent{
+
+background:#ede9fe;
+color:#6d28d9;
+
+}
+
+/* Notifications */
+
+.notif-panel{
+
+border-radius:18px;
+box-shadow:0 18px 40px rgba(0,0,0,.15);
+
+}
+
+/* Dashboard Cards */
+
+.card{
+
+background:white;
+border-radius:20px;
+padding:20px;
+box-shadow:0 10px 30px rgba(0,0,0,.08);
+
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar{
+
+height:10px;
+width:10px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+background:#6366f1;
+border-radius:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+background:#eef2ff;
+
+}
+
+body::before{
+content:"";
+position:fixed;
+top:-200px;
+left:-150px;
+width:500px;
+height:500px;
+background:#60a5fa;
+opacity:.18;
+border-radius:50%;
+filter:blur(100px);
+z-index:-1;
+}
+
+body::after{
+content:"";
+position:fixed;
+bottom:-200px;
+right:-150px;
+width:500px;
+height:500px;
+background:#8b5cf6;
+opacity:.18;
+border-radius:50%;
+filter:blur(100px);
+z-index:-1;
+}
+/* =========================
+   FIX CALENDAR VIEW
+========================= */
+
+.calendar-view {
+  background: white;
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.calendar-header h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+}
+
+.calendar-day-name {
+  font-weight: 700;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 8px;
+}
+
+.calendar-cell {
+  min-height: 110px;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 8px;
+}
+
+.calendar-cell:hover {
+  background: #eef2ff;
+}
+
+.calendar-date {
+  font-weight: 700;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.calendar-task {
+  background: white;
+  border-radius: 10px;
+  padding: 6px 8px;
+  margin-bottom: 6px;
+  font-size: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  cursor: pointer;
+}
+
+.calendar-task:hover {
+  background: #e0e7ff;
+}
+
+   DARK MODE FIX
+
+[data-theme="dark"] body {
+  background: linear-gradient(135deg, #020617, #0f172a, #1e1b4b);
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .main,
+[data-theme="dark"] .sidebar {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .sidebar,
+[data-theme="dark"] .topbar,
+[data-theme="dark"] .card,
+[data-theme="dark"] .modal,
+[data-theme="dark"] .calendar-view,
+[data-theme="dark"] .kanban-column {
+  background: rgba(15, 23, 42, 0.92) !important;
+  color: #f8fafc !important;
+  border-color: #334155 !important;
+}
+
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3,
+[data-theme="dark"] h4,
+[data-theme="dark"] p,
+[data-theme="dark"] span,
+[data-theme="dark"] div,
+[data-theme="dark"] td,
+[data-theme="dark"] th,
+[data-theme="dark"] label,
+[data-theme="dark"] strong {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .task-card,
+[data-theme="dark"] tbody tr,
+[data-theme="dark"] input,
+[data-theme="dark"] textarea,
+[data-theme="dark"] select {
+  background: #1e293b !important;
+  color: #f8fafc !important;
+  border-color: #475569 !important;
+}
+
+[data-theme="dark"] input::placeholder,
+[data-theme="dark"] textarea::placeholder {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .priority-medium {
+  background: #78350f !important;
+  color: #fde68a !important;
+}
+
+[data-theme="dark"] .priority-high {
+  background: #7f1d1d !important;
+  color: #fecaca !important;
+}
+
+[data-theme="dark"] .priority-low {
+  background: #14532d !important;
+  color: #bbf7d0 !important;
+}
+
+[data-theme="dark"] .priority-urgent {
+  background: #4c1d95 !important;
+  color: #ddd6fe !important;
+}
+
+/* =========================
+   SAFE DARK/LIGHT MODE FIX
+   Keeps text visible in all tabs
+========================= */
+
+/* Light mode */
+[data-theme="light"] {
+  --app-bg: #f8fafc;
+  --app-card: #ffffff;
+  --app-panel: #f8fafc;
+  --app-text: #111827;
+  --app-muted: #6b7280;
+  --app-border: #e5e7eb;
+}
+
+/* Dark mode */
+[data-theme="dark"] {
+  --app-bg: #0f172a;
+  --app-card: #1e293b;
+  --app-panel: #334155;
+  --app-text: #f8fafc;
+  --app-muted: #cbd5e1;
+  --app-border: #475569;
+}
+
+/* Main readable colors */
+body,
+.main,
+.sidebar,
+.card,
+.modal,
+.calendar-view,
+.kanban-column {
+  color: var(--app-text) !important;
+}
+
+/* Cards / panels */
+.card,
+.modal,
+.calendar-view,
+.kanban-column,
+.task-card {
+  background: var(--app-card) !important;
+  color: var(--app-text) !important;
+  border-color: var(--app-border) !important;
+}
+
+/* All text inside components */
+.card *,
+.modal *,
+.calendar-view *,
+.kanban-column *,
+.task-card *,
+.sidebar *,
+.main * {
+  color: inherit;
+}
+
+/* Muted text */
+[data-theme="light"] p,
+[data-theme="light"] label {
+  color: #374151;
+}
+
+[data-theme="dark"] p,
+[data-theme="dark"] label {
+  color: #e5e7eb;
+}
+
+/* Inputs */
+input,
+textarea,
+select {
+  background: var(--app-card) !important;
+  color: var(--app-text) !important;
+  border: 1px solid var(--app-border) !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--app-muted) !important;
+}
+
+/* List/table fix */
+table {
+  color: var(--app-text) !important;
+}
+
+thead th {
+  color: #ffffff !important;
+}
+
+tbody tr {
+  background: var(--app-card) !important;
+  color: var(--app-text) !important;
+}
+
+tbody td {
+  color: var(--app-text) !important;
+  border-color: var(--app-border) !important;
+}
+
+/* Calendar fix */
+.calendar-cell {
+  background: var(--app-card) !important;
+  border-color: var(--app-border) !important;
+  color: var(--app-text) !important;
+}
+
+.calendar-day-name,
+.calendar-date {
+  color: var(--app-text) !important;
+}
+
+.calendar-task {
+  background: var(--app-panel) !important;
+  color: var(--app-text) !important;
+}
+
+/* Kanban fix */
+.kanban-column h3 {
+  color: var(--app-text) !important;
+}
+
+.task-card h3,
+.task-card strong,
+.task-card p,
+.task-card span {
+  color: var(--app-text) !important;
+}
+
+/* Priority badges should stay readable */
+.priority-low {
+  background: #dcfce7 !important;
+  color: #166534 !important;
+}
+
+.priority-medium {
+  background: #fef3c7 !important;
+  color: #92400e !important;
+}
+
+.priority-high {
+  background: #fee2e2 !important;
+  color: #991b1b !important;
+}
+
+.priority-urgent {
+  background: #ede9fe !important;
+  color: #5b21b6 !important;
+}
+
+/* Topbar */
+.topbar {
+  background: var(--app-card) !important;
+  color: var(--app-text) !important;
+}
+
+/* Buttons */
+button.secondary,
+button.inactive {
+  background: var(--app-panel) !important;
+  color: var(--app-text) !important;
+}

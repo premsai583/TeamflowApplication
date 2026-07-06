@@ -1,0 +1,1 @@
+package com.teamflow.repo; import com.teamflow.model.TaskRelation; import org.springframework.data.jpa.repository.JpaRepository; import java.util.*; public interface TaskRelationRepository extends JpaRepository<TaskRelation,Long>{ List<TaskRelation> findByTaskId(Long taskId); }

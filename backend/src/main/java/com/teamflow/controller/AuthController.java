@@ -1,0 +1,7 @@
+package com.teamflow.controller;
+import com.teamflow.model.User;import com.teamflow.repo.UserRepository;import com.teamflow.service.AuthService;import org.springframework.web.bind.annotation.*;import java.util.*;
+@RestController @RequestMapping("/api/auth") public class AuthController{ private final UserRepository users; private final AuthService auth; public AuthController(UserRepository u,AuthService a){users=u;auth=a;}
+@PostMapping("/register") public Map<String,Object> register(@RequestBody Map<String,String> b){User u=new User();u.name=b.get("name");u.email=b.get("email");u.password=b.get("password");users.save(u);return Map.of("token",auth.token(u),"user",u);} 
+@PostMapping("/login") public Map<String,Object> login(@RequestBody Map<String,String> b){User u=users.findByEmail(b.get("email")).orElseThrow(()->new RuntimeException("User not found")); if(!Objects.equals(u.password,b.get("password"))) throw new RuntimeException("Wrong password"); return Map.of("token",auth.token(u),"user",u);} 
+@GetMapping("/me") public Map<String,Object> me(@RequestHeader(value="Authorization",required=false) String h){return Map.of("user",auth.current(h));}
+@PatchMapping("/me/theme") public Map<String,Object> theme(@RequestHeader(value="Authorization",required=false) String h,@RequestBody Map<String,String>b){User u=auth.current(h);u.theme=b.getOrDefault("theme","light");users.save(u);return Map.of("user",u);} }
